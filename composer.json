@@ -1,0 +1,15 @@
+{
+    "name": "dorsetdigital/silverstripe-static-deployment-bbp",
+    "description": "BBP build provider for Silverstripe static deployments",
+    "type": "silverstripe-vendormodule",
+    "license": "BSD-3-Clause",
+    "require": {
+        "php": "^8.3",
+        "dorsetdigital/silverstripe-static-deployment-manager": "dev-feature/initial-module"
+    },
+    "autoload": {
+        "psr-4": {
+            "DorsetDigital\\StaticDeploymentBBP\\": "src/"
+        }
+    }
+}
