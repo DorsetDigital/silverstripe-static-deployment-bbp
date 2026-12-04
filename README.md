@@ -1,33 +1,13 @@
 # Silverstripe Static Deployment BBP
 
-Development scaffold for the BBP build API provider. No real builds are submitted yet.
+Development scaffold for the BBP build API provider. Returns placeholder build responses; no real builds are submitted yet. Not ready for production use.
 
-Install:
-
-```sh
-composer require dorsetdigital/silverstripe-static-deployment-bbp:dev-feature/initial-module
-```
-
-In project development configuration:
+## Configuration
 
 ```yaml
----
-Name: bbp-deployment-simulation
-Only:
-  environment: dev
----
 DorsetDigital\StaticDeployment\Service\DeploymentManager:
   provider: 'DorsetDigital\StaticDeploymentBBP\BBPProvider'
   target: 'arogya'
-  consolidation_window: 0
-DorsetDigital\StaticDeploymentBBP\BBPProvider:
-  simulation: true
-  simulation_outcome: 'Succeeded'
-  queue_seconds: 30
-  running_seconds: 60
 ```
 
-Run `vendor/bin/sake tasks:process-deployments` to dispatch and refresh statuses.
-Set simulation_outcome to Failed to simulate failure for new submissions.
-Cancellation is recorded by the deployment manager; the simulator itself does not
-persist remote state or implement remote idempotency.
+Run `vendor/bin/sake tasks:process-deployments` to dispatch requests and refresh statuses. The placeholder progresses from queued to running to succeeded, and supports cancellation through the deployment manager. Replace placeholder methods with BBP API calls when the API is ready.
