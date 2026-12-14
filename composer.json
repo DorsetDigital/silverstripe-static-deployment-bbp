@@ -5,11 +5,15 @@
     "license": "BSD-3-Clause",
     "require": {
         "php": "^8.3",
-        "dorsetdigital/silverstripe-static-deployment-manager": "dev-feature/initial-module"
+        "dorsetdigital/silverstripe-static-deployment-manager": "dev-feature/initial-module",
+        "guzzlehttp/guzzle": "^7.0"
     },
     "autoload": {
         "psr-4": {
             "DorsetDigital\\StaticDeploymentBBP\\": "src/"
         }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
     }
 }
